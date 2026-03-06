@@ -12,7 +12,6 @@ GRADE_MAP: dict[str, tuple[str, int]] = {
     "X (0)":  ("X", 0),
 }
 
-
 def calculate_marks(ct_marks: float, semester_marks: float) -> float:
     """Return total marks used for grading."""
     return ct_marks + 0.7 * semester_marks
@@ -131,7 +130,7 @@ if num_labs > 0:
 
 st.markdown("---")
 
-if st.button("📊 Calculate SGPA", type="primary", use_container_width=True):
+if st.button("Calculate SGPA", type="primary", use_container_width=True):
     
     errors: list[str] = []
 
@@ -162,7 +161,6 @@ if st.button("📊 Calculate SGPA", type="primary", use_container_width=True):
         all_credits: list[float] = []
         all_gp: list[int] = []
 
-        # Theory rows
         for i in range(num_theory):
             final = calculate_marks(theory_ct[i], theory_sem[i])
             grade, gp = get_grade(final, theory_hum[i])
@@ -180,7 +178,6 @@ if st.button("📊 Calculate SGPA", type="primary", use_container_width=True):
                 }
             )
 
-        # Lab rows
         for j in range(num_labs):
             grade_letter, gp = GRADE_MAP[lab_grades[j]]
             all_credits.append(lab_credits[j])
@@ -227,14 +224,13 @@ if st.button("📊 Calculate SGPA", type="primary", use_container_width=True):
             st.markdown(
                 f"<h2 style='text-align:center; color:#4CAF50;'>SGPA: {sgpa}</h2>",
                 unsafe_allow_html=True,
-            )
-
-        
+            )   
         csv = df.to_csv(index=False).encode("utf-8")
         st.download_button(
-            label="⬇️ Download Marksheet as CSV",
+            label=" Download Marksheet as CSV",
             data=csv,
             file_name="marksheet.csv",
             mime="text/csv",
             use_container_width=True,
         )
+
